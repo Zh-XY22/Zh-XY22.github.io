@@ -118,6 +118,11 @@ a{color:var(--blue);text-decoration:none}a:hover{color:var(--hover);text-decorat
 .social a.social-link svg{display:block;width:18px;height:18px}
 .social a.social-link span{display:none}
 @media(max-width:695px){.email-link,.location-link{font-size:11.5px}.social{margin-top:15px}}
+.sidebar-interests{width:100%;margin:25px 0 0;padding-top:18px;border-top:1px solid #e1e8ec;text-align:center}
+.sidebar-interest-heading{font-size:11.5px;font-weight:750;letter-spacing:.55px;text-transform:uppercase;color:#8494a0;margin:0 0 11px}
+.sidebar-interests ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.sidebar-interests li{font-size:12px;line-height:1.45;color:#5e6b75;font-weight:550}
+@media(max-width:695px){.sidebar-interests{margin-top:17px;padding-top:14px}.sidebar-interests ul{gap:6px}.sidebar-interests li{font-size:12px}}
 </style>
 <title>Xingyu Zhang | Academic Homepage</title>
 </head><body>
@@ -133,7 +138,7 @@ a{color:var(--blue);text-decoration:none}a:hover{color:var(--hover);text-decorat
 <p class="location-link"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span>Beijing, China</span></p>
 <div aria-label="Academic profiles" class="social"><a class="social-link" href="https://scholar.google.com/citations?user=KWAkvP0AAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank" title="Google Scholar profile"><svg aria-hidden="true" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2 1 8l11 6 11-6z" fill="#4285F4"></path><path d="M5 11v5c0 3 14 3 14 0v-5l-7 3.7z" fill="#4285F4"></path><path d="M21 8v7h2V8z" fill="#34A853"></path></svg></a><a class="social-link" href="https://github.com/Zh-XY22" rel="noopener noreferrer" target="_blank" title="GitHub profile"><svg aria-hidden="true" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .75a11.25 11.25 0 0 0-3.558 21.925c.562.106.768-.243.768-.54 0-.268-.01-.976-.016-1.915-3.126.679-3.785-1.507-3.785-1.507-.51-1.295-1.246-1.64-1.246-1.64-1.019-.696.077-.682.077-.682 1.127.08 1.72 1.159 1.72 1.159 1.001 1.716 2.628 1.22 3.27.934.101-.725.392-1.221.713-1.502-2.496-.283-5.12-1.247-5.12-5.557 0-1.227.439-2.23 1.158-3.016-.116-.284-.502-1.428.11-2.979 0 0 .945-.302 3.094 1.153a10.76 10.76 0 0 1 5.63 0c2.15-1.455 3.094-1.153 3.094-1.153.613 1.551.226 2.695.111 2.98.721.785 1.156 1.787 1.156 3.015 0 4.322-2.628 5.27-5.131 5.548.403.348.762 1.037.762 2.09 0 1.51-.014 2.726-.014 3.095 0 .3.203.652.772.54A11.25 11.25 0 0 0 12 .75Z" fill="#25292E"></path></svg></a></div>
 <div class="sidebar-line"></div>
-<p class="sidebar-note">Temporal &amp; Dynamical Modeling<br/>Causal Learning · Large Language Models<br/>Reinforcement Learning · Embodied AI</p>
+<div class="sidebar-interests" aria-label="Research Interests"><p class="sidebar-interest-heading">Research Interests</p><ul><li>Time-Series Forecasting</li><li>LLM/MLLM Reasoning</li><li>Reinforcement Learning</li><li>Embodied AI</li></ul></div>
 </div>
 </aside>
 <div class="main-col">
@@ -144,7 +149,7 @@ a{color:var(--blue);text-decoration:none}a:hover{color:var(--hover);text-decorat
 <h2 class="intro-title">About Me</h2>
 <p class="intro">I am <strong>Xingyu Zhang</strong>, a Ph.D. student at the Institute of Software, Chinese Academy of Sciences (ISCAS), enrolled at the University of Chinese Academy of Sciences (UCAS). I am advised by <a class="name-link" href="https://people.ucas.ac.cn/~cwzheng?language=en" rel="noopener noreferrer" target="_blank">Changwen Zheng</a> and <a class="name-link" href="https://qiangwenwen.github.io/" rel="noopener noreferrer" target="_blank">Wenwen Qiang</a>.</p>
 <p>My research focuses on machine learning for temporal and dynamical systems. My work has explored time-series forecasting through frequency-domain representations, causal structure modeling, probabilistic forecasting, and reliable LLM-based prediction, as well as invariant representation learning. More recently, I have been exploring agentic reinforcement learning and world action models (WAMs), particularly the learning of environment dynamics, long-horizon planning, and the transfer of task knowledge across embodiments.</p>
-<div class="topics"><span>Time-Series Forecasting</span><span>Large Language Models</span><span>Reinforcement Learning</span><span>Embodied AI</span></div>
+
 </section>
 <section class="section" id="news">
 <div class="section-heading"><h2>News</h2><span class="section-hint">Recent updates</span></div>
