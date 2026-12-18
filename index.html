@@ -115,15 +115,21 @@ section+section {margin-top:36px; padding-top:30px; border-top:1px solid var(--l
 #facets button[aria-pressed=true] {background:var(--accent); color:var(--bg)}
 #clear {white-space:nowrap}
 #empty {padding:22px 0}
-.paper {display:grid; grid-template-columns:28% minmax(0,1fr); gap:23px; padding:26px 0; border-bottom:1px solid var(--line)}
-.paper-thumb {align-self:start; display:grid; place-items:center; border:1px solid var(--line); border-radius:10px; aspect-ratio:1.78; width:100%; position:relative; background:white; padding:7px; cursor:zoom-in}
+.paper-list {display:grid; gap:18px; margin-top:20px}
+.paper-list:not(:has(.paper:not([hidden]))) {margin-top:0}
+.paper {display:grid; grid-template-columns:28% minmax(0,1fr); gap:22px; padding:21px; border:1px solid var(--line); border-radius:14px; background:var(--bg); min-width:0}
+.paper-thumb {align-self:start; display:grid; place-items:center; border:1px solid var(--line); border-radius:10px; aspect-ratio:1.78; width:100%; position:relative; background:white; padding:7px; cursor:zoom-in;
+  box-shadow:0 2px 4px #1435520c,0 6px 16px -3px #153f672f; transition:box-shadow .2s,border-color .2s}
+.dark .paper-thumb {box-shadow:0 5px 18px #0006}
 .paper-thumb img {width:100%; display:block}
 .paper-thumb svg {position:absolute; right:5px; bottom:5px; color:#436486; width:16px; height:16px}
-.paper-thumb:hover {box-shadow:var(--shadow); border-color:var(--accent)}
-.meta {display:flex; align-items:center; gap:11px; color:var(--sub); font-size:13px; font-weight:600; margin-bottom:7px}
+.paper-thumb:is(:hover,:focus-visible) {box-shadow:0 6px 20px #12375d35; border-color:var(--accent)}
+.meta {display:flex; flex-wrap:wrap; align-items:center; gap:11px; color:var(--sub); font-size:13px; font-weight:600; margin-bottom:7px}
 .meta span {color:var(--accent); background:var(--tint); padding:2px 9px; border-radius:5px}
-.paper-title {font-size:18px; line-height:1.38; color:var(--heading); font-weight:650; display:block; letter-spacing:-.012em}
+.paper-title {overflow-wrap:anywhere; font-size:18px; line-height:1.38; color:var(--heading); font-weight:650; display:block; letter-spacing:-.012em}
 .paper-title:hover {color:var(--accent)}
+.paper-authors a {color:inherit}
+.paper-authors a:hover {color:var(--accent)}
 .paper-authors,.paper-summary {line-height:1.55; margin-top:7px}
 .paper-summary {color:var(--text); font-size:14.5px}
 .paper-links {display:flex; align-items:center; gap:18px; margin-top:10px; font-size:14px; font-weight:600}
@@ -146,7 +152,7 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
   nav a {padding-inline:11px}
   .brand {font-size:21px; gap:5px}
   .brand svg {width:33px}
-  .paper {gap:16px}
+  .paper {gap:16px; padding:16px}
   .edu-item,.awards li {grid-template-columns:132px 1fr}
 }
 @media (max-width:850px) {
@@ -189,7 +195,7 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
   #facets {padding:10px}
   #facets b {width:100%}
   #facets button {padding:6px 10px}
-  .paper {grid-template-columns:1fr; padding:21px 0; gap:13px}
+  .paper {grid-template-columns:1fr; padding:15px; gap:16px}
   .paper-thumb {aspect-ratio:auto; padding:11px 12px}
   .paper-thumb img {max-height:155px; object-fit:contain}
   .paper-title {font-size:17px}
@@ -238,10 +244,13 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 <section id="news">
 <div class="section-heading"><h2>News</h2><button id="news-toggle" aria-controls="updates" aria-expanded="false" hidden><span>All news</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
 <ul id="updates">
+<li><time datetime="2026-12">Dec 2026</time><span>One of our papers was accepted to <b>ICLR 2027</b>.</span></li>
+<li><time datetime="2026-11">Nov 2026</time><span>Two of our papers were accepted to <b>AAAI 2027</b>.</span></li>
 <li><time datetime="2026-11">Nov 2026</time><span>We placed <b>2nd</b> in the forecasting track at <b>Agenthon 2026</b>.</span></li>
 <li><time datetime="2026-09">Sep 2026</time><span>One of our papers was accepted to <b>NeurIPS 2026</b>.</span></li>
 <li><time datetime="2026-09">Sep 2026</time><span>We placed <b>3rd</b> in frame interpolation at the <b>EBMV 2026 Challenge</b>.</span></li>
 <li><time datetime="2026-07">Jul 2026</time><span>One of our papers was accepted to <b>ACM MM 2026</b>.</span></li>
+<li><time datetime="2025-11">Nov 2025</time><span>One of our papers appeared in <b>Information Sciences</b>.</span></li>
 <li><time datetime="2025-09">Sep 2025</time><span>I received the <b>National Scholarship for Master’s Students</b>.</span></li>
 <li><time datetime="2025-05">May 2025</time><span>One of our papers was accepted to <b>ICML 2025</b>.</span></li>
 <li><time datetime="2024-10">Oct 2024</time><span>One of our papers appeared at <b>ACM MM 2024</b>.</span></li>
@@ -258,7 +267,37 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 <div id="criteria" hidden><span></span><button id="clear">Clear all</button></div>
 </div>
 <div class="paper-list">
-<article class="paper" data-venue="NeurIPS" data-year="2026" data-topic="Time series" data-name="DGF">
+<article class="paper" data-type="Conference" data-venue="ICLR" data-year="2027" data-topic="LLM reasoning" data-name="GC²PO">
+<a class="paper-thumb paper-figure" href="assets/gc2po.jpg" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="GC²PO, Figure 4. Reasoning episodes, counterfactual rewards and policy optimization." src="assets/gc2po.jpg"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
+<div class="paper-body">
+<div class="meta"><span title="International Conference on Learning Representations, 2027">ICLR 2027</span>GC²PO</div>
+<a class="paper-title" href="https://arxiv.org/abs/2602.06475" rel="noopener noreferrer" target="_blank">Towards Generalizable Reasoning: Group Causal Counterfactual Policy Optimization for LLMs</a>
+<div class="paper-authors"><a href="https://openreview.net/profile?id=~Jingyao_Wang1" rel="noopener noreferrer" target="_blank">Jingyao Wang</a>, <a href="https://openreview.net/profile?id=~Xingyu_Zhang4" rel="noopener noreferrer" target="_blank"><strong>Xingyu Zhang</strong></a>, <a href="https://openreview.net/profile?id=~Peizheng_Guo1" rel="noopener noreferrer" target="_blank">Peizheng Guo</a>, <a href="https://openreview.net/profile?id=~Jiahuan_Zhou1" rel="noopener noreferrer" target="_blank">Jiahuan Zhou</a>, <a href="https://openreview.net/profile?id=~Zhenghao_Zhang3" rel="noopener noreferrer" target="_blank">Zhenghao Zhang</a>, <a href="https://openreview.net/profile?id=~Changwen_Zheng1" rel="noopener noreferrer" target="_blank">Changwen Zheng</a>, <a href="https://openreview.net/profile?id=~Chuxiong_Sun2" rel="noopener noreferrer" target="_blank">Chuxiong Sun</a>, <a href="https://openreview.net/profile?id=~Wenwen_Qiang1" rel="noopener noreferrer" target="_blank">Wenwen Qiang</a></div>
+<p class="paper-summary">GC²PO uses counterfactual changes to reasoning steps to reward strategies that remain reliable across different questions.</p>
+<div class="paper-links"><a class="action" href="https://arxiv.org/abs/2602.06475" rel="noopener noreferrer" target="_blank">Paper</a><a class="action" href="https://arxiv.org/pdf/2602.06475" rel="noopener noreferrer" target="_blank">PDF</a></div>
+</div>
+</article>
+<article class="paper" data-type="Conference" data-venue="AAAI" data-year="2027" data-topic="Time series" data-name="GTN-R">
+<a class="paper-thumb paper-figure" href="assets/gtnr.jpg" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="GTN-R, Figure 4. Reinforcement learning and ground-truth neighborhood regularization." src="assets/gtnr.jpg"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
+<div class="paper-body">
+<div class="meta"><span title="AAAI Conference on Artificial Intelligence, 2027">AAAI 2027</span>GTN-R</div>
+<a class="paper-title" href="https://arxiv.org/abs/2608.08010" rel="noopener noreferrer" target="_blank">Ground-Truth Neighborhood Regularization for Reinforcement Learning Post-Training of Time Series Foundation Models</a>
+<div class="paper-authors"><a href="https://openreview.net/profile?id=~Jianqi_Zhang3" rel="noopener noreferrer" target="_blank">Jianqi Zhang</a>, <a href="https://openreview.net/profile?id=~Xingyu_Zhang4" rel="noopener noreferrer" target="_blank"><strong>Xingyu Zhang</strong></a>, <a href="https://openreview.net/profile?id=~Zeen_Song1" rel="noopener noreferrer" target="_blank">Zeen Song</a>, <a href="https://openreview.net/profile?id=~Changwen_Zheng1" rel="noopener noreferrer" target="_blank">Changwen Zheng</a>, <a href="https://openreview.net/profile?id=~Fanjiang_Xu2" rel="noopener noreferrer" target="_blank">Fanjiang Xu</a>, <a href="https://openreview.net/profile?id=~Wenwen_Qiang1" rel="noopener noreferrer" target="_blank">Wenwen Qiang</a></div>
+<p class="paper-summary">GTN-R guides a forecasting model toward trajectories near the observed values while preserving its ability to explore alternatives.</p>
+<div class="paper-links"><a class="action" href="https://arxiv.org/abs/2608.08010" rel="noopener noreferrer" target="_blank">Paper</a><a class="action" href="https://arxiv.org/pdf/2608.08010" rel="noopener noreferrer" target="_blank">PDF</a></div>
+</div>
+</article>
+<article class="paper" data-type="Conference" data-venue="AAAI" data-year="2027" data-topic="Time series" data-name="L-TSF">
+<a class="paper-thumb paper-figure" href="assets/ltsf.jpg" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="L-TSF, Figure 1. Fine-tuning, parameter selection and selective retraining." src="assets/ltsf.jpg"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
+<div class="paper-body">
+<div class="meta"><span title="AAAI Conference on Artificial Intelligence, 2027">AAAI 2027</span>L-TSF</div>
+<a class="paper-title" href="https://arxiv.org/abs/2612.01977" rel="noopener noreferrer" target="_blank">L-TSF: A Time Series Forecasting Model Designed via Logical Reasoning</a>
+<div class="paper-authors"><a href="https://openreview.net/profile?id=~Jianqi_Zhang3" rel="noopener noreferrer" target="_blank">Jianqi Zhang</a>, <a href="https://openreview.net/profile?id=~Xingyu_Zhang4" rel="noopener noreferrer" target="_blank"><strong>Xingyu Zhang</strong></a>, <a href="https://openreview.net/profile?id=~Zeen_Song1" rel="noopener noreferrer" target="_blank">Zeen Song</a>, <a href="https://openreview.net/profile?id=~Fanjiang_Xu2" rel="noopener noreferrer" target="_blank">Fanjiang Xu</a>, <a href="https://openreview.net/profile?id=~Wenwen_Qiang1" rel="noopener noreferrer" target="_blank">Wenwen Qiang</a></div>
+<p class="paper-summary">L-TSF measures how much each parameter affects forecasting loss, then retrains only the most influential backbone parameters and the input and output layers.</p>
+<div class="paper-links"><a class="action" href="https://arxiv.org/abs/2612.01977" rel="noopener noreferrer" target="_blank">Paper</a><a class="action" href="https://arxiv.org/pdf/2612.01977" rel="noopener noreferrer" target="_blank">PDF</a></div>
+</div>
+</article>
+<article class="paper" data-type="Conference" data-venue="NeurIPS" data-year="2026" data-topic="Time series" data-name="DGF">
 <a class="paper-thumb paper-figure" href="assets/dgf.webp" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="Dirichlet-Guided Group Forecasting (DGF) — original paper Figure 2" loading="eager" src="assets/dgf.webp"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
 <div class="paper-body">
 <div class="meta"><span title="Advances in Neural Information Processing Systems (NeurIPS), 2026">NeurIPS 2026</span>DGF</div>
@@ -269,7 +308,7 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 
 </div>
 </article>
-<article class="paper" data-venue="ACM MM" data-year="2026" data-topic="Time series" data-name="F-LLM">
+<article class="paper" data-type="Conference" data-venue="ACM MM" data-year="2026" data-topic="Time series" data-name="F-LLM">
 <a class="paper-thumb paper-figure" href="assets/fllm.webp" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="F-LLM — original paper Figure 2" loading="eager" src="assets/fllm.webp"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
 <div class="paper-body">
 <div class="meta"><span title="ACM International Conference on Multimedia (ACM MM), 2026">ACM MM 2026</span>F-LLM</div>
@@ -280,7 +319,17 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 
 </div>
 </article>
-<article class="paper" data-venue="ICML" data-year="2025" data-topic="Vision-language" data-name="CLIP-ICM">
+<article class="paper" data-type="Journal" data-venue="Information Sciences" data-year="2025" data-topic="Time series" data-name="ROW">
+<a class="paper-thumb paper-figure" href="assets/row.svg" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="Illustration of Haar wavelet decomposition using a synthetic signal." src="assets/row.svg"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
+<div class="paper-body">
+<div class="meta"><span title="Information Sciences, Volume 717, Article 122328, 2025">Information Sciences 2025</span>ROW · 717, 122328</div>
+<a class="paper-title" href="https://doi.org/10.1016/j.ins.2025.122328" rel="noopener noreferrer" target="_blank">Robustness and orthogonality: Time series forecasting via wavelets</a>
+<div class="paper-authors">Yingjie Tian, Siyu Zhao, <strong>Xingyu Zhang</strong></div>
+<p class="paper-summary">ROW forecasts wavelet coefficients and studies how orthogonal wavelet bases improve robustness to changes in the input signal.</p>
+<div class="paper-links"><a class="action" href="https://doi.org/10.1016/j.ins.2025.122328" rel="noopener noreferrer" target="_blank">Paper</a><a class="action" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=KWAkvP0AAAAJ&amp;citation_for_view=KWAkvP0AAAAJ:9yKSN-GCB0IC" rel="noopener noreferrer" target="_blank">Google Scholar</a></div>
+</div>
+</article>
+<article class="paper" data-type="Conference" data-venue="ICML" data-year="2025" data-topic="Vision-language" data-name="CLIP-ICM">
 <a class="paper-thumb paper-figure" href="assets/clip-icm.webp" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="CLIP-ICM — original paper Figure 3" loading="eager" src="assets/clip-icm.webp"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
 <div class="paper-body">
 <div class="meta"><span title="International Conference on Machine Learning (ICML), PMLR 267, 2025">ICML 2025</span>CLIP-ICM</div>
@@ -291,7 +340,7 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 
 </div>
 </article>
-<article class="paper" data-venue="ACM MM" data-year="2024" data-topic="Time series" data-name="FreDF">
+<article class="paper" data-type="Conference" data-venue="ACM MM" data-year="2024" data-topic="Time series" data-name="FreDF">
 <a class="paper-thumb paper-figure" href="assets/fredf.webp" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="FreDF — original paper Figure 2" loading="eager" src="assets/fredf.webp"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
 <div class="paper-body">
 <div class="meta"><span title="ACM International Conference on Multimedia (ACM MM), pp. 4729–4737, 2024">ACM MM 2024</span>FreDF</div>
@@ -414,9 +463,9 @@ const query = $('#query');
 const filters = $('#filters');
 const facets = $('#facets');
 const selected = {};
-const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g,'');
-const searchText = papers.map(p => normalize([p.textContent,p.dataset.topic,p.querySelector('.meta span').title].join(' ')));
-for (const key of ['year','venue','topic']) {
+const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,'');
+const searchText = papers.map(p => normalize([p.textContent,p.dataset.type,p.dataset.topic,p.querySelector('.meta span').title].join(' ')));
+for (const key of ['year','type','venue','topic']) {
   const values = [...new Set(papers.map(p => p.dataset[key]))];
   const group = document.createElement('div');
   const label = document.createElement('b');
