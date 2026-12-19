@@ -319,10 +319,10 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 
 </div>
 </article>
-<article class="paper" data-type="Journal" data-venue="Information Sciences" data-year="2025" data-topic="Time series" data-name="ROW">
-<a class="paper-thumb paper-figure" href="assets/row.svg" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="Illustration of Haar wavelet decomposition using a synthetic signal." src="assets/row.svg"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
+<article class="paper" data-type="Journal" data-venue="Information Sciences" data-year="2025" data-topic="Time series" data-name="ROW" data-citation="717 122328">
+<a class="paper-thumb paper-figure" href="assets/row.svg" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="Synthetic signal and its continuous Morlet wavelet transform. Brighter colors indicate stronger components at each time and frequency." src="assets/row.svg"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
 <div class="paper-body">
-<div class="meta"><span title="Information Sciences, Volume 717, Article 122328, 2025">Information Sciences 2025</span>ROW · 717, 122328</div>
+<div class="meta"><span title="Information Sciences">Information Sciences</span>ROW</div>
 <a class="paper-title" href="https://doi.org/10.1016/j.ins.2025.122328" rel="noopener noreferrer" target="_blank">Robustness and orthogonality: Time series forecasting via wavelets</a>
 <div class="paper-authors">Yingjie Tian, Siyu Zhao, <strong>Xingyu Zhang</strong></div>
 <p class="paper-summary">ROW forecasts wavelet coefficients and studies how orthogonal wavelet bases improve robustness to changes in the input signal.</p>
@@ -466,7 +466,7 @@ const filters = $('#filters');
 const facets = $('#facets');
 const selected = {};
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g,'');
-const searchText = papers.map(p => normalize([p.textContent,p.dataset.type,p.dataset.topic,p.querySelector('.meta span').title].join(' ')));
+const searchText = papers.map(p => normalize([p.textContent,p.dataset.type,p.dataset.topic,p.dataset.year,p.dataset.citation,p.querySelector('.meta span').title].join(' ')));
 for (const key of ['year','type','venue','topic']) {
   const values = [...new Set(papers.map(p => p.dataset[key]))];
   const group = document.createElement('div');
