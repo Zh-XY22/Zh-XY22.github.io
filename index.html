@@ -115,8 +115,33 @@ section+section {margin-top:36px; padding-top:30px; border-top:1px solid var(--l
 #facets button[aria-pressed=true] {background:var(--accent); color:var(--bg)}
 #clear {white-space:nowrap}
 #empty {padding:22px 0}
-.paper-list {display:grid; gap:18px; margin-top:20px}
-.paper-list:not(:has(.paper:not([hidden]))) {margin-top:0}
+.paper-controls {display:flex; align-items:center; gap:14px; white-space:nowrap}
+#paper-toggle {min-height:34px; font-size:14px; font-weight:550; gap:5px}
+#paper-toggle svg {width:16px; height:16px}
+#paper-toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+#paper-scroll {
+  max-height:clamp(330px,65vh,720px);
+  max-height:clamp(330px,65svh,720px);
+  overflow-y:auto; overflow-x:hidden; margin-top:20px;
+  padding-inline-end:10px; scroll-padding-block:12px; border-radius:12px;
+  scrollbar-color:var(--accent) var(--tint)
+}
+@supports selector(::-webkit-scrollbar) {
+  #paper-scroll {scrollbar-color:auto}
+  #paper-scroll::-webkit-scrollbar {width:10px}
+  #paper-scroll::-webkit-scrollbar-track {background:var(--tint); border-radius:10px}
+  #paper-scroll::-webkit-scrollbar-thumb {background:var(--accent); border:2px solid var(--tint); border-radius:10px}
+  #paper-scroll::-webkit-scrollbar-thumb:hover {border-width:1px}
+}
+#paper-scroll.expanded {max-height:none; overflow:visible; padding-inline-end:0}
+.paper-list {display:grid; gap:18px}
+@media (max-width:600px) {
+  #paper-scroll {padding-inline-end:6px}
+  #paper-scroll::-webkit-scrollbar {width:7px}
+  .paper-controls {gap:8px}
+  #paper-toggle,#count {font-size:13px}
+}
+@media (max-width:360px) {#paper-toggle svg {display:none}}
 .paper {display:grid; grid-template-columns:28% minmax(0,1fr); gap:22px; padding:21px; border:1px solid var(--line); border-radius:14px; background:var(--bg); min-width:0}
 .paper-thumb {align-self:start; display:grid; place-items:center; border:1px solid var(--line); border-radius:10px; aspect-ratio:1.78; width:100%; position:relative; background:white; padding:7px; cursor:zoom-in;
   box-shadow:0 2px 4px #1435520c,0 6px 16px -3px #153f672f; transition:box-shadow .2s,border-color .2s}
@@ -207,6 +232,11 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
   :root {scroll-behavior:auto}
   * {transition:none!important}
 }
+@media print {
+  #paper-scroll {max-height:none; overflow:visible; padding:0}
+  #paper-toggle,#tools {display:none}
+  .paper {break-inside:avoid}
+}
 </style>
 </head>
 <body id="top">
@@ -257,7 +287,10 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 </ul>
 </section>
 <section id="publications">
-<div class="section-heading"><h2>Publications</h2><span id="count" role="status"></span></div>
+<div class="section-heading"><h2>Publications</h2>
+<div class="paper-controls"><span id="count" role="status"></span>
+<button type="button" id="paper-toggle" aria-controls="paper-scroll" aria-expanded="false" hidden><span>Expand</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+</div></div>
 <div id="tools" hidden>
 <div class="toolbar">
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15 15l6 6"/></svg><input id="query" type="search" aria-label="Search publications" placeholder="Search publications…" autocomplete="off"></label>
@@ -266,6 +299,7 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 <div id="facets" hidden></div>
 <div id="criteria" hidden><span></span><button id="clear">Clear all</button></div>
 </div>
+<div id="paper-scroll" role="region" aria-label="Publication results" tabindex="0">
 <div class="paper-list">
 <article class="paper" data-type="Conference" data-venue="ICLR" data-year="2027" data-topic="LLM reasoning" data-name="GC²PO">
 <a class="paper-thumb paper-figure" href="assets/gc2po.jpg" rel="noopener noreferrer" target="_blank" title="Enlarge figure"><img alt="GC²PO, Figure 4. Reasoning episodes, counterfactual rewards and policy optimization." src="assets/gc2po.jpg"/><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7"/></svg></a>
@@ -351,6 +385,7 @@ dialog button {position:absolute; right:3px; top:0; color:#132c48; border-radius
 
 </div>
 </article>
+</div>
 </div>
 <p id="empty" hidden>No matching papers. Try a different search or clear the filters.</p>
 <p class="more-papers">More publications and citation information can be found on my <a href="https://scholar.google.com/citations?user=KWAkvP0AAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">Google Scholar</a> profile.</p>
@@ -461,6 +496,27 @@ toggle.onclick = () => {
 };
 
 const papers = [...document.querySelectorAll('.paper')];
+const paperScroll = $('#paper-scroll');
+const paperToggle = $('#paper-toggle');
+function syncPaperScroll() {
+  const scrollable = paperScroll.scrollHeight > paperScroll.clientHeight;
+  paperScroll.tabIndex = scrollable ? 0 : -1;
+  paperToggle.hidden = paperScroll.hidden || (!scrollable && !paperScroll.classList.contains('expanded'));
+}
+paperToggle.onclick = () => {
+  const expanded = paperScroll.classList.toggle('expanded');
+  paperToggle.setAttribute('aria-expanded', expanded);
+  paperToggle.querySelector('span').textContent = expanded ? 'Collapse' : 'Expand';
+  syncPaperScroll();
+  highlight();
+};
+if ('ResizeObserver' in window) {
+  const resizeResults = new ResizeObserver(syncPaperScroll);
+  resizeResults.observe(paperScroll);
+  resizeResults.observe($('.paper-list'));
+} else {
+  window.addEventListener('resize', syncPaperScroll);
+}
 const query = $('#query');
 const filters = $('#filters');
 const facets = $('#facets');
@@ -504,6 +560,9 @@ function filterPapers() {
   });
   $('#count').textContent = total + (total === 1 ? ' paper' : ' papers');
   $('#empty').hidden = total !== 0;
+  paperScroll.hidden = total === 0;
+  paperScroll.scrollTop = 0;
+  syncPaperScroll();
   $('#criteria').hidden = !values.length && !query.value;
   $('#criteria span').textContent = values.join(' · ');
   filters.classList.toggle('filtered', values.length > 0);
